@@ -143,11 +143,35 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+EMAIL_ENABLED = os.getenv('DJANGO_EMAIL_ENABLED', 'False').lower() == 'true'
+
+if EMAIL_ENABLED:
+    SMTP_USER = os.environ['DJANGO_EMAIL_USER']
+
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+            'OPTIONS': {
+                'host': 'smtp.gmail.com',
+                'port': 587,
+                'username': SMTP_USER,
+                'password': os.environ['DJANGO_EMAIL_PASSWORD'],
+                'use_tls': True,
+                'timeout': 20,
+            },
+        },
+    }
+
+    DEFAULT_FROM_EMAIL = f'Онлайн заявки <{SMTP_USER}>'
+
+else:
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        },
+    }
+
+    DEFAULT_FROM_EMAIL = 'webmaster@localhost'
 
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'home'
