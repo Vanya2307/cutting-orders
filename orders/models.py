@@ -31,6 +31,20 @@ class Order(models.Model):
     number = models.CharField(max_length=30, unique=True, blank=True, null=True)
     excel_file = models.FileField(blank=True, upload_to='orders/excel/')
 
+    workshop_email_sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        editable=False,
+        verbose_name='Имейл до цеха, изпратен на',
+    )
+
+    confirmation_email_sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        editable=False,
+        verbose_name='Потвърждение, изпратено на',
+    )
+
     def __str__(self):
         if self.number:
             return self.number

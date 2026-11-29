@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'orders.apps.OrdersConfig',
     'production.apps.ProductionConfig',
     'accounts.apps.AccountsConfig',
+    'notifications.apps.NotificationsConfig',
 ]
 
 MIDDLEWARE = [
@@ -185,3 +186,18 @@ if HTTPS_ENABLED:
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+
+# Celery
+
+CELERY_BROKER_URL = os.getenv(
+    'CELERY_BROKER_URL',
+    'redis://127.0.0.1:6379/0',
+)
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_IGNORE_RESULT = True
+
+SITE_URL = os.getenv('DJANGO_SITE_URL', 'http://127.0.0.1:8000').rstrip('/')
+
+ORDERS_EMAIL = os.getenv('DJANGO_ORDERS_EMAIL', '').strip()
+CONTACT_EMAIL = os.getenv('DJANGO_CONTACT_EMAIL', '').strip()

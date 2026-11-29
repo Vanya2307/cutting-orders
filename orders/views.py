@@ -1,9 +1,12 @@
 from io import BytesIO
 
+from functools import partial
+
 from django.core.files.base import ContentFile
 from production.excel import generate_order_excel
 
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth import get_user_model
 
 from pathlib import Path
 
@@ -22,6 +25,9 @@ from django.utils import timezone
 
 from catalog.forms import MaterialFilterForm
 from catalog.models import Material
+
+from notifications.models import Notification
+from notifications.tasks import send_order_to_workshop, send_order_confirmation
 
 class OrderCreateView(LoginRequiredMixin, CreateView):
     form_class = OrderContactForm
@@ -171,6 +177,45 @@ class OrderSubmitView(LoginRequiredMixin, DraftOrderMixin, FormView):
 
                 self.order.save(
                     update_fields=['number', 'excel_file'],
+                )
+
+                Notification.objects.create(
+                    recipient_id=self.order.owner_id,
+                    order=self.order,
+                    title='Изпратена поръчка',
+                    message=(
+                        f'Поръчката Ви {self.order.number} '
+                        'е изпратена успешно.'
+                    ),
+                )
+
+                workshop_recipient_ids = (
+                    get_user_model().objects
+                    .filter(is_active=True, groups__name='Цех')
+                    .values_list('pk', flat=True)
+                )
+
+                Notification.objects.bulk_create([
+                    Notification(
+                        recipient_id=recipient_id,
+                        order=self.order,
+                        title='Нова поръчка',
+                        message=(
+                            f'Получена е поръчка {self.order.number} '
+                            f'от {self.order.contact_name}.'
+                        ),
+                    )
+                    for recipient_id in workshop_recipient_ids
+                ])
+
+                transaction.on_commit(
+                    partial(send_order_to_workshop.delay, self.order.pk),
+                    robust=True,
+                )
+
+                transaction.on_commit(
+                    partial(send_order_confirmation.delay, self.order.pk),
+                    robust=True,
                 )
 
         except (IntegrityError, OSError):
