@@ -1,0 +1,860 @@
+[
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K705 PN",
+      "decor_name": "Пясък Стоунхевън",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K704 PN",
+      "decor_name": "Перлино Сабия",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K703 PN",
+      "decor_name": "Портолино Елеганте",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K699 PN",
+      "decor_name": "Калаката Амброзио",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K698 PN",
+      "decor_name": "Черен Бронз",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K369 PH",
+      "decor_name": "Небула Облак",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K368 PH",
+      "decor_name": "Сив Мрамор Атлантик",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K367 PH",
+      "decor_name": "Крем Навона",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K2738 FP",
+      "decor_name": "Дъб Кремона Торо",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K218 GG",
+      "decor_name": "Черна Андромеда",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K217 GG",
+      "decor_name": "Бяла Андромеда",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K215 BS",
+      "decor_name": "Бели Дюни",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K214 RS",
+      "decor_name": "Светло Тиволи",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K213 RS",
+      "decor_name": "Тъмно Тиволи",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K212 PA",
+      "decor_name": "Кралски Мрамор Беж",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K210 PE",
+      "decor_name": "Черен Кремък",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K209 RS",
+      "decor_name": "Крем Варовик",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K207 RS",
+      "decor_name": "Сиво Галакси",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K206 PE",
+      "decor_name": "Орех Портърхаус",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K205 RS",
+      "decor_name": "Черен Бетон",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K204 PE",
+      "decor_name": "Класически Гранит",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K203 PE",
+      "decor_name": "Антрацит Гранит",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K201 RS",
+      "decor_name": "Тъмно Сив Бетон",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K095 SU",
+      "decor_name": "Светъл Мрамор Терацо",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K092 FP",
+      "decor_name": "Дъб Портърхаус Тъмен",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K091 FP",
+      "decor_name": "Дъб Портърхаус Светъл",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K030 SU",
+      "decor_name": "Блок Ууд Ява",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K029 SU",
+      "decor_name": "Блок Ууд Лен",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K028 SU",
+      "decor_name": "Портланд",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K023 SU",
+      "decor_name": "Венато",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K023 SQ",
+      "decor_name": "Венато",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K016 SU",
+      "decor_name": "Марин Ууд Карбон",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K013 SU",
+      "decor_name": "Бук Артизан Пясък",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K003 FP",
+      "decor_name": "Дъб Крафт Злато",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K002 FP",
+      "decor_name": "Дъб Крафт Сив",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 RS",
+      "decor_name": "Снежно Бяло",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7045 RS",
+      "decor_name": "Сатен",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5527 FP",
+      "decor_name": "Каменен Дъб",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "4299 UE",
+      "decor_name": "Ателие Дарк",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "4298 UE",
+      "decor_name": "Ателие Лайт",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 600,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K553 SU",
+      "decor_name": "Галаксус",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K552 SU",
+      "decor_name": "Бял Мрамор Айсберг",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K551 SU",
+      "decor_name": "Калаката Олимп",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K550 SL",
+      "decor_name": "Венера Доув",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K549 SL",
+      "decor_name": "Пясъчна Венера",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K545 RW",
+      "decor_name": "Сребърен Дъб Винтидж",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K544 RW",
+      "decor_name": "Сребърен Дъб Лешник",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K540 PN",
+      "decor_name": "Албус Сив",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K539 PN",
+      "decor_name": "Ароза Фосил",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K538 PN",
+      "decor_name": "Ароза Доувтейл",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K537 RW",
+      "decor_name": "Дъб ристрето барок",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K536 RW",
+      "decor_name": "Дъб Амбър Барок",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K535 RW",
+      "decor_name": "Златен Дъб Барок",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K523 PE",
+      "decor_name": "Платина",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K365 FP",
+      "decor_name": "Дъб Евоук Крайбрежен",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K353 RT",
+      "decor_name": "Чаркоал Флоу",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K352 RT",
+      "decor_name": "Айрън Флоу",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K351 RT",
+      "decor_name": "Ръсти Флоу",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K350 RT",
+      "decor_name": "Бетон Флоу",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K349 RT",
+      "decor_name": "Силк Флоу",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K218 GM",
+      "decor_name": "Черна Андромеда Мат",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K217 GM",
+      "decor_name": "Бяла Андромеда Мат",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K200 RS",
+      "decor_name": "Светло Сив Бетон",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K107 FP",
+      "decor_name": "Дъб Ендгрейн Елегант",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K105 FP",
+      "decor_name": "Дъб Ендгрейн Суров",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "TOP",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K093 SL",
+      "decor_name": "Сив Мрамор Емперадор",
+      "thickness": "38.0",
+      "board_length": 4100,
+      "board_width": 635,
+      "has_grain": true
+    }
+  }
+]

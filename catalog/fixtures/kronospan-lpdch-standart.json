@@ -1,0 +1,652 @@
+[
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0375 BS",
+      "decor_name": "Явор",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0381 BS",
+      "decor_name": "Баварски Бук",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0729 BS",
+      "decor_name": "Орех",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0854 BS",
+      "decor_name": "Венге",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "1715 BS",
+      "decor_name": "Бреза",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "3025 SN",
+      "decor_name": "Дъб Сонома",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5194 SN",
+      "decor_name": "Дъб Винтидж Оксид",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5500 SU",
+      "decor_name": "Благороден Бряст Натурален",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5529 SN",
+      "decor_name": "Орегон",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7648 SN",
+      "decor_name": "Винтидж Венге",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8431 SN",
+      "decor_name": "Дъб Нагано",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8921 BS",
+      "decor_name": "Дъб Ферара",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8953 SU",
+      "decor_name": "Орех Тиеполо",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8995 SN",
+      "decor_name": "Коко Боло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "9614 BS",
+      "decor_name": "Орех Лион Светъл",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "9763 BS",
+      "decor_name": "Венге Луизиана",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K001 PW",
+      "decor_name": "Дъб Крафт Бял",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K002 PW",
+      "decor_name": "Дъб Крафт Сив",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K003 PW",
+      "decor_name": "Дъб Крафт Голд",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K004 PW",
+      "decor_name": "Дъб Крафт Табак",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K005 PW",
+      "decor_name": "Дъб Ърбън Ойстър",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K006 PW",
+      "decor_name": "Дъб Ърбън Амбър",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K007 PW",
+      "decor_name": "Дъб Ърбън Кафе",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K008 PW",
+      "decor_name": "Орех Селект Лайт",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K009 PW",
+      "decor_name": "Орех Селект Дарк",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K010 SN",
+      "decor_name": "Пине Лофт Бял",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K012 SU",
+      "decor_name": "Бук Артизан Перла",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K013 SU",
+      "decor_name": "Бук Артизан Пясък",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K015 PW",
+      "decor_name": "Марин Ууд Винтидж",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K016 PW",
+      "decor_name": "Марин Ууд Карбон",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K017 PW",
+      "decor_name": "Бряст Либърти Блонд",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K018 PW",
+      "decor_name": "Бряст Либърти Смоук",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K019 PW",
+      "decor_name": "Бряст Либърти Силвър",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K020 PW",
+      "decor_name": "Орех Селект Огнен",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K076 PW",
+      "decor_name": "Експресивен Пясъчен Дъб",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K078 PW",
+      "decor_name": "Крайречна Череша Тъмна",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K079 PW",
+      "decor_name": "Клубен Дъб Сив",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K080 PW",
+      "decor_name": "Крайбрежен Дъб Бял",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K081 PW",
+      "decor_name": "Крайбрежен Дъб Сатен",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K082 PW",
+      "decor_name": "Дъб Бърбън",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K088 PW",
+      "decor_name": "Скандинавско Дърво Светло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K089 PW",
+      "decor_name": "Скандинавско Дърво Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K090 PW",
+      "decor_name": "Експресивен Дъб Бронз",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K365 PW",
+      "decor_name": "Дъб Евоук Крайбрежен",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K366 PW",
+      "decor_name": "Дъб Евоук Фосил",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K688 PW",
+      "decor_name": "Дъб Канела Натурал",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K689 PW",
+      "decor_name": "Натурална Канела Страта",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K2737 PW",
+      "decor_name": "Дъб Кремона Кота",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K2738 PW",
+      "decor_name": "Дъб Кремона Торо",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K2739 PW",
+      "decor_name": "Дъб Кремона Каноло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": true
+    }
+  }
+]

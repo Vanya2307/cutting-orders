@@ -1,0 +1,678 @@
+[
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K684 UM",
+      "decor_name": "Черен Трюфел Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K683 UM",
+      "decor_name": "Кейджън Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K682 UM",
+      "decor_name": "Алпака Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K681 UM",
+      "decor_name": "Макадамия Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K680 UM",
+      "decor_name": "Каменно Бежаво Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K521 UM",
+      "decor_name": "Опушено Зелено Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K098 UM",
+      "decor_name": "Керамично Червено Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K097 UM",
+      "decor_name": "Синкаво Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K096 AF/SU",
+      "decor_name": "Глинено Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8984 AF/BS",
+      "decor_name": "Тъмно Синьо",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 UM",
+      "decor_name": "Снежно Бяло Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 HG",
+      "decor_name": "Снежно Бяло Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 AM/BS",
+      "decor_name": "Снежно Бяло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 AG/BS",
+      "decor_name": "Снежно Бяло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 AF/BS",
+      "decor_name": "Снежно Бяло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7166 UM",
+      "decor_name": "Лате Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7166 HG",
+      "decor_name": "Лате Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7045 UM",
+      "decor_name": "Сатен Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7045 HG",
+      "decor_name": "Сатен Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7045 AM/BS",
+      "decor_name": "Сатен",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7045 AG/BS",
+      "decor_name": "Сатен",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7045 AF/SU",
+      "decor_name": "Сатен",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "6299 UM",
+      "decor_name": "Кобалтово Сиво Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "6299 HG",
+      "decor_name": "Кобалтово Сиво Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "6299 AM/BS",
+      "decor_name": "Кобалтово сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "6299 AF/BS",
+      "decor_name": "Кобалтово Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5994 UM",
+      "decor_name": "Алби Синьо Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5981 UM",
+      "decor_name": "Кашмир Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5981 HG",
+      "decor_name": "Кашмир Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5981 AF/BS",
+      "decor_name": "Кашмир",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0564 UM",
+      "decor_name": "Бадем Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0564 HG",
+      "decor_name": "Бадем Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0514 AG/BS",
+      "decor_name": "Слонова кост",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0244 AF/SU",
+      "decor_name": "Петрол",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0190 UM",
+      "decor_name": "Черно Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0190 HG",
+      "decor_name": "Черно Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0190 AM/BS",
+      "decor_name": "Черно",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0190 AG/BS",
+      "decor_name": "Черно",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0190 AF/PE",
+      "decor_name": "Черно",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0171 UM",
+      "decor_name": "Тъмно Сиво Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0171 HG",
+      "decor_name": "Тъмно Сиво Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0171 AF/PE",
+      "decor_name": "Тъмно Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0166 UM",
+      "decor_name": "Базалт Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0166 AF/BS",
+      "decor_name": "Базалт",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0164 UM",
+      "decor_name": "Антрацит Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0164 HG",
+      "decor_name": "Антрацит Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0164 AM/BS",
+      "decor_name": "Антрацит",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0164 AG/BS",
+      "decor_name": "Антрацит",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0162 AF/PE",
+      "decor_name": "Сиво Графит",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0112 UM",
+      "decor_name": "Сиво Мат",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0112 HG",
+      "decor_name": "Сиво Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1220,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "MDF",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0112 AF/PE",
+      "decor_name": "Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 1300,
+      "has_grain": false
+    }
+  }
+]

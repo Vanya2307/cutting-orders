@@ -1,0 +1,808 @@
+[
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 GL",
+      "decor_name": "Снежно Бяло Гланц",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 BS",
+      "decor_name": "Снежно Бяло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K687 PD",
+      "decor_name": "Тъмна Гора",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K685 PD",
+      "decor_name": "Стоманено Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K686 PD",
+      "decor_name": "Розова Пудра",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K684 PD",
+      "decor_name": "Черен Трюфел",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K683 PD",
+      "decor_name": "Кейджън",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K682 PD",
+      "decor_name": "Алпака",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K681 PD",
+      "decor_name": "Макадамия",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K680 PD",
+      "decor_name": "Каменно Бежаво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0190 PD",
+      "decor_name": "Черно",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0164 PD",
+      "decor_name": "Антрацит",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 PD",
+      "decor_name": "Снежно Бяло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K520 SU",
+      "decor_name": "Тъмен Изумруд",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K521 SU",
+      "decor_name": "Опушено Зелено",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K515 SU",
+      "decor_name": "Червено Спайс",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5994 SU",
+      "decor_name": "Алби Синьо",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K517 SU",
+      "decor_name": "Лазурно Синьо",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K518 SU",
+      "decor_name": "Сърф Синьо",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K512 SU",
+      "decor_name": "Естествено Розово",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K513 SU",
+      "decor_name": "Маршмелоу",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K514 SU",
+      "decor_name": "Дийп Сахара",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K516 SU",
+      "decor_name": "Карамел",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K523 PE",
+      "decor_name": "Платина",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K522 PE",
+      "decor_name": "Алуминий",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0166 BS",
+      "decor_name": "Базалт",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K519 SU",
+      "decor_name": "Мишо Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0244 SU",
+      "decor_name": "Петрол",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "9561 BS",
+      "decor_name": "Оксидно Зелено",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K097 SU",
+      "decor_name": "Синкаво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "9551 BS",
+      "decor_name": "Оксидно Червено",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K098 SU",
+      "decor_name": "Керамично Червено",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "K096 SU",
+      "decor_name": "Глинено Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0301 SU",
+      "decor_name": "Капучино",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5981 BS",
+      "decor_name": "Кашмир",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "5982 BS",
+      "decor_name": "Мида",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "6299 BS",
+      "decor_name": "Кобалтово Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0125 BS",
+      "decor_name": "Кралско Синьо",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7190 BS",
+      "decor_name": "Зелена Мамба",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7063 SU",
+      "decor_name": "Зелен Пастел",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7113 BS",
+      "decor_name": "Чили",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0132 BS",
+      "decor_name": "Оранж",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0134 BS",
+      "decor_name": "Жълто",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7166 BS",
+      "decor_name": "Лате",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8533 BS",
+      "decor_name": "Макиато",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7045 SU",
+      "decor_name": "Сатен",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0515 PE",
+      "decor_name": "Пясъчно Бежово",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0522 PE",
+      "decor_name": "Бежово",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0514 PE",
+      "decor_name": "Слонова Кост",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "7031 BS",
+      "decor_name": "Крем",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0564 PE",
+      "decor_name": "Бадем",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0190 PE",
+      "decor_name": "Черно",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0164 PE",
+      "decor_name": "Антрацит",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0162 PE",
+      "decor_name": "Сиво Графит",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0171 PE",
+      "decor_name": "Тъмно Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0197 SU",
+      "decor_name": "Чинчила Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "1700 PE",
+      "decor_name": "Стоманено Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0540 PE",
+      "decor_name": "Сиво Манхатън",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0112 PE",
+      "decor_name": "Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "0191 SU",
+      "decor_name": "Студено Сиво",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8100 SM",
+      "decor_name": "Перлено Бяло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  },
+  {
+    "model": "catalog.material",
+    "fields": {
+      "material_type": "LPDCH",
+      "manufacturer": "KRONOSPAN",
+      "decor_code": "8685 SM",
+      "decor_name": "Снежно Бяло",
+      "thickness": "18.0",
+      "board_length": 2800,
+      "board_width": 2070,
+      "has_grain": false
+    }
+  }
+]
