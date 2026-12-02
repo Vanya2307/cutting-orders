@@ -19,14 +19,14 @@ class Notification(models.Model):
     )
 
     title = models.CharField(max_length=150, verbose_name='Заглавие')
-    message = models.TextField(verbose_name='Съобщение')
+    message = models.TextField(verbose_name='Съдържание')
     is_read = models.BooleanField(default=False, verbose_name='Прочетено')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Създадено на')
 
     class Meta:
         ordering = ['-created_at', '-pk']
-        verbose_name = 'Известие'
-        verbose_name_plural = 'Известия'
+        verbose_name = 'Съобщение'
+        verbose_name_plural = 'Съобщения'
 
     def __str__(self):
         return self.title

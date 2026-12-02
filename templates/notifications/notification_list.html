@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}Моите съобщения | Онлайн заявки{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-2">
+        <h1 class="page-title">Моите съобщения</h1>
+
+        {% if notification_counts.unread %}
+            <form method="post" action="{% url 'notifications:mark-all-read' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-accent">
+                    Маркирай всички като прочетени
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    <p class="text-secondary mb-4">
+        Тук виждате съобщенията във Вашия акаунт, подредени от най-новите.
+    </p>
+
+    {% if notification_counts.total %}
+        <nav class="d-flex flex-wrap align-items-center gap-2 mb-4" aria-label="Филтър за съобщения">
+            <span class="text-secondary">Филтър:</span>
+
+            <a
+                class="btn btn-sm {% if current_filter == 'all' %}btn-accent{% else %}btn-outline-accent{% endif %}"
+                href="{% url 'notifications:list' %}"
+                {% if current_filter == 'all' %}aria-current="page"{% endif %}
+            >
+                Всички ({{ notification_counts.total }})
+            </a>
+
+            <a
+                class="btn btn-sm {% if current_filter == 'unread' %}btn-accent{% else %}btn-outline-accent{% endif %}"
+                href="{% url 'notifications:list' %}?status=unread"
+                {% if current_filter == 'unread' %}aria-current="page"{% endif %}
+            >
+                Непрочетени ({{ notification_counts.unread }})
+            </a>
+
+            <a
+                class="btn btn-sm {% if current_filter == 'read' %}btn-accent{% else %}btn-outline-accent{% endif %}"
+                href="{% url 'notifications:list' %}?status=read"
+                {% if current_filter == 'read' %}aria-current="page"{% endif %}
+            >
+                Прочетени ({{ notification_counts.read }})
+            </a>
+        </nav>
+    {% endif %}
+
+    {% if notifications %}
+        <div class="table-responsive">
+            <table class="table table-drawing align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Съобщение</th>
+                        <th>Поръчка</th>
+                        <th>Създадено на</th>
+                        <th>Статус</th>
+                        <th class="text-end">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for notification in notifications %}
+                        <tr>
+                            <td>
+                                <div class="{% if not notification.is_read %}fw-bold{% else %}fw-semibold{% endif %}">
+                                    {{ notification.title }}
+                                </div>
+                                <div class="text-secondary small mt-1">
+                                    {{ notification.message|linebreaksbr }}
+                                </div>
+                            </td>
+
+                            <td>{{ notification.order.number|default:"-" }}</td>
+
+                            <td class="text-nowrap">
+                                {{ notification.created_at|date:"d.m.Y H:i" }}
+                            </td>
+
+                            <td>
+                                {% if notification.is_read %}
+                                    <span class="badge text-bg-secondary">Прочетено</span>
+                                {% else %}
+                                    <span class="badge notification-unread">Непрочетено</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="d-flex flex-wrap justify-content-end gap-2">
+                                    {% if not notification.is_read or notification.order.owner_id == request.user.pk %}
+                                        <form method="post" action="{% url 'notifications:open' notification.pk %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-outline-accent">
+                                                {% if notification.order.owner_id == request.user.pk %}
+                                                    Преглед
+                                                {% else %}
+                                                    Маркирай като прочетено
+                                                {% endif %}
+                                            </button>
+                                        </form>
+                                    {% endif %}
+
+                                    <a
+                                        class="btn btn-sm btn-outline-danger"
+                                        href="{% url 'notifications:delete' notification.pk %}"
+                                    >
+                                        Изтрий
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <nav class="mt-4" aria-label="Страници">
+                <ul class="pagination mb-0">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">
+                                &larr; Предишна
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            Страница {{ page_obj.number }} от {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{% querystring page=page_obj.next_page_number %}">
+                                Следваща &rarr;
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="card">
+            <div class="card-body py-5 text-center">
+                <p class="fs-5 mb-0">
+                    {% if current_filter == 'unread' %}
+                        Нямате непрочетени съобщения.
+                    {% elif current_filter == 'read' %}
+                        Нямате прочетени съобщения.
+                    {% else %}
+                        Все още нямате съобщения.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

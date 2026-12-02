@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Изтриване на съобщение | Онлайн заявки{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Изтриване на съобщение</h1>
+
+    <div class="card">
+        <div class="card-body p-4">
+            <p class="fs-5">
+                Сигурни ли сте, че искате да изтриете това съобщение?
+            </p>
+
+            <p class="fw-semibold mb-1">
+                {{ notification.title }}
+            </p>
+
+            <p class="text-secondary">
+                {{ notification.message|linebreaksbr }}
+            </p>
+
+            <p class="text-secondary small">
+                {{ notification.created_at|date:"d.m.Y H:i" }}
+                {% if notification.order %}
+                    &middot; {{ notification.order.number }}
+                {% endif %}
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-danger">
+                        Изтрий съобщението
+                    </button>
+
+                    <a
+                        class="btn btn-outline-secondary"
+                        href="{% url 'notifications:list' %}"
+                    >
+                        Откажи
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
