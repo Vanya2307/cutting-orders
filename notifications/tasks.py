@@ -1,11 +1,16 @@
+from io import BytesIO
+
 from celery import shared_task
 from django.conf import settings
 
 from django.core.exceptions import ImproperlyConfigured
+from django.core.files.base import ContentFile
 from django.core.mail import EmailMessage
 from django.db import transaction
 from django.utils import timezone
 from django.urls import reverse
+
+from production.excel import generate_order_excel
 
 from orders.models import Order
 
@@ -17,6 +22,37 @@ def check_worker():
 
 @shared_task(autoretry_for=(SMTPException, OSError), retry_backoff=60, retry_kwargs={'max_retries': 5})
 def send_order_to_workshop(order_id):
+    saved_file_name = None
+    try:
+        with transaction.atomic():
+            order = Order.objects.select_for_update().get(
+                pk=order_id,
+                status='SUBMITTED',
+            )
+
+            if order.workshop_email_sent_at:
+                return 'already_sent'
+
+            if not order.excel_file:
+                workbook = generate_order_excel(order)
+
+                with BytesIO() as buffer:
+                    workbook.save(buffer)
+
+                    order.excel_file.save(
+                        f'{order.number}.xlsx',
+                        ContentFile(buffer.getvalue()),
+                        save=False,
+                    )
+
+                saved_file_name = order.excel_file.name
+                order.save(update_fields=['excel_file'])
+
+    except Exception:
+        if saved_file_name:
+            order.excel_file.storage.delete(saved_file_name)
+        raise
+
     with transaction.atomic():
         order = Order.objects.select_for_update().get(
             pk=order_id,
@@ -27,12 +63,7 @@ def send_order_to_workshop(order_id):
             return 'already_sent'
 
         if not settings.ORDERS_EMAIL:
-            raise ImproperlyConfigured(
-                'ORDERS_EMAIL is not configured.'
-            )
-
-        if not order.excel_file:
-            raise ValueError('The order has no Excel file.')
+            raise ImproperlyConfigured('ORDERS_EMAIL is not configured.')
 
         body = (
             f'Нова поръчка: {order.number}\n\n'
@@ -65,7 +96,6 @@ def send_order_to_workshop(order_id):
         order.save(update_fields=['workshop_email_sent_at'])
 
     return 'sent'
-
 
 
 @shared_task(autoretry_for=(SMTPException, OSError), retry_backoff=60, retry_kwargs={'max_retries': 5})

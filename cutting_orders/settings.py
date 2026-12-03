@@ -15,6 +15,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from celery.schedules import crontab
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -202,3 +204,12 @@ SITE_URL = os.getenv('DJANGO_SITE_URL', 'http://127.0.0.1:8000').rstrip('/')
 
 ORDERS_EMAIL = os.getenv('DJANGO_ORDERS_EMAIL', '').strip()
 CONTACT_EMAIL = os.getenv('DJANGO_CONTACT_EMAIL', '').strip()
+
+EXCEL_RETENTION_DAYS = 90
+
+CELERY_BEAT_SCHEDULE = {
+    'delete-old-excel-files': {
+        'task': 'orders.tasks.delete_old_excel_files',
+        'schedule': crontab(hour=3, minute=0),
+    },
+}

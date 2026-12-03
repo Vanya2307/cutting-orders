@@ -1,9 +1,4 @@
-from io import BytesIO
-
 from functools import partial
-
-from django.core.files.base import ContentFile
-from production.excel import generate_order_excel
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth import get_user_model
@@ -131,7 +126,6 @@ class OrderSubmitView(LoginRequiredMixin, DraftOrderMixin, FormView):
     def form_valid(self, form):
         submitted_at = timezone.now()
         year = timezone.localtime(submitted_at).year
-        saved_file_name = None
 
         try:
             with transaction.atomic():
@@ -160,24 +154,7 @@ class OrderSubmitView(LoginRequiredMixin, DraftOrderMixin, FormView):
 
                 Detail.objects.bulk_update(details, ['material_snapshot', 'services_snapshot'])
 
-
-
-                workbook = generate_order_excel(self.order)
-
-                with BytesIO() as buffer:
-                    workbook.save(buffer)
-
-                    self.order.excel_file.save(
-                        f'{self.order.number}.xlsx',
-                        ContentFile(buffer.getvalue()),
-                        save=False,
-                    )
-
-                saved_file_name = self.order.excel_file.name
-
-                self.order.save(
-                    update_fields=['number', 'excel_file'],
-                )
+                self.order.save(update_fields=['number'])
 
                 Notification.objects.create(
                     recipient_id=self.order.owner_id,
@@ -218,10 +195,7 @@ class OrderSubmitView(LoginRequiredMixin, DraftOrderMixin, FormView):
                     robust=True,
                 )
 
-        except (IntegrityError, OSError):
-            if saved_file_name:
-                self.order.excel_file.storage.delete(saved_file_name)
-
+        except IntegrityError:
             self.order.refresh_from_db()
 
             form.add_error(None, 'Поръчката не беше изпратена. Моля, опитайте отново.')

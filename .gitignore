@@ -22,3 +22,5 @@ staticfiles/
 # Editor settings
 .vscode/
 .idea/
+
+celerybeat-schedule*

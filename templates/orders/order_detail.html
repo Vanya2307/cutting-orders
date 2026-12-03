@@ -43,7 +43,7 @@
 
 
     <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
-        <h2 class="h4 mb-0">Детайли</h2>    
+        <h2 class="h4 mb-0">Детайли</h2>
     </div>
 
     <p class="small text-secondary mb-3">
@@ -51,7 +51,7 @@
     </p>
 
 
-        {% if details %}
+    {% if details %}
         {% regroup details by material as material_groups %}
 
         {% for group in material_groups %}
@@ -231,12 +231,26 @@
     {% else %}
         <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
             {% if order.excel_file %}
-                <a class="btn btn-accent" href="{% url 'orders:order-excel' order.pk %}">Изтегли Excel</a>
+                <a
+                    class="btn btn-accent"
+                    href="{% url 'orders:order-excel' order.pk %}"
+                >
+                    Изтегли Excel
+                </a>
+            {% elif order.workshop_email_sent_at %}
+                <span class="text-secondary">
+                    Excel файлът вече не е наличен.
+                </span>
+            {% else %}
+                <span class="text-secondary">
+                    Файлът се подготвя. Моля, обновете страницата след малко.
+                </span>
             {% endif %}
+
             <p class="text-secondary mb-0">Поръчката е изпратена. За промени, моля, свържете се с нас.
             </p>
         </div>
     {% endif %}
 
-   
+
 {% endblock %}
