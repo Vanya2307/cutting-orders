@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'production.apps.ProductionConfig',
     'accounts.apps.AccountsConfig',
     'notifications.apps.NotificationsConfig',
+    'workshop.apps.WorkshopConfig',
 ]
 
 MIDDLEWARE = [

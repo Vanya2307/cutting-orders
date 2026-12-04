@@ -1,7 +1,9 @@
 from django.db import models
 from django.conf import settings
 
-class Notification(models.Model):
+from cutting_orders.models import TimeStampedModel
+
+class Notification(TimeStampedModel):
     recipient = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -21,7 +23,7 @@ class Notification(models.Model):
     title = models.CharField(max_length=150, verbose_name='Заглавие')
     message = models.TextField(verbose_name='Съдържание')
     is_read = models.BooleanField(default=False, verbose_name='Прочетено')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Създадено на')
+    
 
     class Meta:
         ordering = ['-created_at', '-pk']

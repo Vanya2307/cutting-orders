@@ -24,6 +24,8 @@ from catalog.models import Material
 from notifications.models import Notification
 from notifications.tasks import send_order_to_workshop, send_order_confirmation
 
+from workshop.models import OrderMaterial, ProductionStage, StatusChange
+
 class OrderCreateView(LoginRequiredMixin, CreateView):
     form_class = OrderContactForm
     template_name = 'orders/order_form.html'
@@ -156,6 +158,29 @@ class OrderSubmitView(LoginRequiredMixin, DraftOrderMixin, FormView):
 
                 self.order.save(update_fields=['number'])
 
+                initial_stage = ProductionStage.objects.get(
+                    is_initial=True,
+                )
+
+                material_ids = sorted({
+                    detail.material_id for detail in details
+                })
+
+                for material_id in material_ids:
+                    order_material = OrderMaterial.objects.create(
+                        order=self.order,
+                        material_id=material_id,
+                        stage=initial_stage,
+                        stage_changed_at=submitted_at,
+                    )
+
+                    StatusChange.objects.create(
+                        order_material=order_material,
+                        stage=initial_stage,
+                        changed_by=self.request.user,
+                        note='Поръчката е изпратена.',
+                    )
+
                 Notification.objects.create(
                     recipient_id=self.order.owner_id,
                     order=self.order,
@@ -195,10 +220,24 @@ class OrderSubmitView(LoginRequiredMixin, DraftOrderMixin, FormView):
                     robust=True,
                 )
 
+        except ProductionStage.DoesNotExist:
+            self.order.refresh_from_db()
+
+            form.add_error(
+                None,
+                'Поръчката не може да бъде изпратена в момента. '
+                'Моля, свържете се с нас.',
+            )
+            return self.form_invalid(form)
+
         except IntegrityError:
             self.order.refresh_from_db()
 
-            form.add_error(None, 'Поръчката не беше изпратена. Моля, опитайте отново.')
+            form.add_error(
+                None, 
+                'Поръчката не беше изпратена. ' 
+                'Моля, опитайте отново.'
+            )
             return self.form_invalid(form)
 
         return redirect('orders:order-detail', pk=self.order.pk)

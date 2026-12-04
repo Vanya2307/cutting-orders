@@ -17,6 +17,19 @@ GROUP_PERMISSIONS = {
         'catalog.add_service',
         'catalog.change_service',
         'catalog.delete_service',
+
+        'orders.view_order',
+        'orders.change_order',
+
+        'workshop.view_productionstage',
+        'workshop.add_productionstage',
+        'workshop.change_productionstage',
+        'workshop.delete_productionstage',
+
+        'workshop.view_ordermaterial',
+        'workshop.change_ordermaterial',
+
+        'workshop.view_statuschange',
     ),
 }
 

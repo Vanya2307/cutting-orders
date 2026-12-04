@@ -20,6 +20,17 @@ class Order(models.Model):
         verbose_name='Собственик',
     )
 
+    workers = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        blank=True,
+        related_name='workshop_orders',
+        limit_choices_to={
+            'is_active': True,
+            'groups__name': 'Цех',
+        },
+        verbose_name='Работници',
+    )
+
     contact_name = models.CharField(max_length=100)
     contact_phone = models.CharField(max_length=20)
     contact_email = models.EmailField(blank=True)
@@ -30,6 +41,20 @@ class Order(models.Model):
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='DRAFT')
     number = models.CharField(max_length=30, unique=True, blank=True, null=True)
     excel_file = models.FileField(blank=True, upload_to='orders/excel/')
+
+    ready_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        editable=False,
+        verbose_name='Поръчката е готова от',
+    )
+
+    ready_reminder_sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        editable=False,
+        verbose_name='Напомняне за получаване, изпратено на',
+    )
 
     workshop_email_sent_at = models.DateTimeField(
         null=True,

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Промяна на етап{% else %}Нов етап{% endif %} | Етапите на производството{% endblock %}
+
+{% block content %}
+    <div class="mb-3">
+        <a class="small" href="{% url 'workshop:stage-list' %}">
+            &larr; Етапите на производството
+        </a>
+    </div>
+
+    <h1 class="page-title">
+        {% if object %}Промяна на „{{ object.name }}“{% else %}Нов етап{% endif %}
+    </h1>
+
+    <form method="post" class="drawing-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="row g-4">
+            {% for field in form %}
+                {% if field.widget_type == 'checkbox' %}
+                    <div class="col-12">
+                        <div class="form-check">
+                            {{ field }}
+                            <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        </div>
+                        {% if field.help_text %}
+                            <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="{% if field.name == 'position' %}col-md-3{% else %}col-md-6{% endif %}">
+                        {% include 'includes/form_field.html' %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-accent">Запази</button>
+            <a class="btn btn-outline-secondary" href="{% url 'workshop:stage-list' %}">Откажи</a>
+        </div>
+    </form>
+{% endblock %}

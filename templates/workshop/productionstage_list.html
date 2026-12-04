@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Етапите на производството | Онлайн заявки{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <h1 class="page-title">Етапите на производството</h1>
+        {% if perms.workshop.add_productionstage %}
+            <a class="btn btn-accent" href="{% url 'workshop:stage-create' %}">Добави етап</a>
+        {% endif %}
+    </div>
+
+    <p class="text-secondary mb-4">
+        Списъкът, от който цехът избира на какъв етап е всеки материал.
+    </p>
+
+    {% if stages %}
+        <div class="table-responsive">
+            <table class="table table-drawing align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="num">Позиция</th>
+                        <th>Етап</th>
+                        <th>Значение</th>
+                        <th class="text-end">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stage in stages %}
+                        <tr>
+                            <td class="num">{{ stage.position }}</td>
+                            <td class="fw-semibold">{{ stage.name }}</td>
+                            <td class="text-secondary">
+                                {% if stage.is_initial %}
+                                    Начален етап
+                                {% elif stage.is_ready %}
+                                    Материалът е готов за получаване.
+                                {% elif stage.is_delivered %}
+                                    Материалът е изнесен от цеха.
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td class="text-end text-nowrap">
+                                {% if perms.workshop.change_productionstage %}
+                                    <a href="{% url 'workshop:stage-update' stage.pk %}">Промени</a>
+                                {% endif %}
+
+                                {% if perms.workshop.delete_productionstage and not stage.is_initial %}
+                                    {% if perms.workshop.change_productionstage %}
+                                        <span class="text-secondary">&middot;</span>
+                                    {% endif %}
+
+                                    <a class="text-danger" href="{% url 'workshop:stage-delete' stage.pk %}">Премахни</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <nav class="mt-4" aria-label="Страници">
+                <ul class="pagination mb-0">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">&larr; Предишна</a>
+                        </li>
+                    {% endif %}
+
+                    <li class="page-item disabled">
+                        <span class="page-link">Страница {{ page_obj.number }} от {{ page_obj.paginator.num_pages }}</span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{% querystring page=page_obj.next_page_number %}">Следваща &rarr;</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="card">
+            <div class="card-body py-5 text-center">
+                <p class="fs-5 mb-2">Списъкът с етапи е празен.</p>
+                {% if perms.workshop.add_productionstage %}
+                    <a class="btn btn-outline-accent mt-2" href="{% url 'workshop:stage-create' %}">+ Добави етап</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
