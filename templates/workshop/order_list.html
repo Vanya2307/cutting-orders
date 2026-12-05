@@ -4,7 +4,12 @@
 {% block title %}Поръчки за цеха | Онлайн заявки{% endblock %}
 
 {% block content %}
-    <h1 class="page-title">Поръчки за цеха</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <h1 class="page-title">Поръчки за цеха</h1>
+        {% if perms.workshop.view_productionstage %}
+            <a class="btn btn-outline-accent" href="{% url 'workshop:stage-list' %}">Етапите на производството</a>
+        {% endif %}
+    </div>
 
     <p class="text-secondary mb-4">
         Изпратените поръчки, най-новите първи. Филтърът показва поръчките, в които има материал на избрания етап.

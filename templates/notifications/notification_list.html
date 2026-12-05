@@ -90,15 +90,18 @@
 
                             <td>
                                 <div class="d-flex flex-wrap justify-content-end gap-2">
-                                    {% if not notification.is_read or notification.order.owner_id == request.user.pk %}
+                                    {% if notification.order_id and notification.order.owner_id == request.user.pk or notification.order_id and perms.orders.view_order %}
                                         <form method="post" action="{% url 'notifications:open' notification.pk %}">
                                             {% csrf_token %}
                                             <button type="submit" class="btn btn-sm btn-outline-accent">
-                                                {% if notification.order.owner_id == request.user.pk %}
-                                                    Преглед
-                                                {% else %}
-                                                    Маркирай като прочетено
-                                                {% endif %}
+                                                Преглед
+                                            </button>
+                                        </form>
+                                    {% elif not notification.is_read %}
+                                        <form method="post" action="{% url 'notifications:open' notification.pk %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-outline-accent">
+                                                Маркирай като прочетено
                                             </button>
                                         </form>
                                     {% endif %}

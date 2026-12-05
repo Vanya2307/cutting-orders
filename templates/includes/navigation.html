@@ -42,10 +42,19 @@
 
                 {% if user.is_authenticated %}
                 
-                    <li class="nav-item">
-                        <a class="nav-link{% if current == 'order-list' %} active{% endif %}"
-                            href="{% url 'orders:order-list' %}">Моите поръчки</a>
-                    </li>
+                    {% if perms.orders.view_order %}
+                        <li class="nav-item">
+                            <a class="nav-link{% if request.resolver_match.namespace == 'workshop' %} active{% endif %}"
+                               href="{% url 'workshop:order-list' %}"
+                               {% if request.resolver_match.namespace == 'workshop' %}aria-current="page"{% endif %}>Цех</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link{% if request.resolver_match.namespace == 'orders' and current == 'order-list' %} active{% endif %}"
+                                href="{% url 'orders:order-list' %}">Моите поръчки</a>
+                        </li>
+                    {% endif %}
+
                     <li class="nav-item">
                         <a
                             class="nav-link d-flex align-items-center gap-1{% if request.resolver_match.namespace == 'notifications' %} active{% endif %}"
@@ -79,9 +88,11 @@
                     </li>
                 {% endif %}
                 
-                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                    <a class="btn btn-accent btn-sm" href="{% url 'orders:order-create' %}">Нова поръчка</a>
-                </li>
+                {% if not perms.orders.view_order %}
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-accent btn-sm" href="{% url 'orders:order-create' %}">Нова поръчка</a>
+                    </li>
+                {% endif %}
 
                 {% if user.is_authenticated %}
                     <li class="nav-item nav-account ms-lg-3 mt-2 mt-lg-0">
