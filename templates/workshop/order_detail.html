@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load order_extras %}
+
+{% block title %}Поръчка {{ order.number }} | Поръчки за цеха{% endblock %}
+
+{% block content %}
+    <a class="d-inline-block mb-3 small" href="{% url 'workshop:order-list' %}">
+        &larr; Поръчки за цеха
+    </a>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-4 mb-4">
+        <div>
+            <h1 class="page-title">Поръчка {{ order.number }}</h1>
+        </div>
+
+        <dl class="title-block mb-0">
+            <dt>Клиент</dt>
+            <dd>{{ order.contact_name }}</dd>
+
+            <dt>Телефон</dt>
+            <dd>{{ order.contact_phone }}</dd>
+
+            {% if order.contact_email %}
+                <dt>Имейл</dt>
+                <dd>{{ order.contact_email }}</dd>
+            {% endif %}
+
+            {% if order.contact_company %}
+                <dt>Фирма</dt>
+                <dd>{{ order.contact_company }}</dd>
+            {% endif %}
+
+            <dt>Изпратена на</dt>
+            <dd>{{ order.submitted_at|date:"d.m.Y H:i" }}</dd>
+
+            {% if order.ready_at %}
+                <dt>Изработена на</dt>
+                <dd>{{ order.ready_at|date:"d.m.Y H:i" }}</dd>
+            {% endif %}
+        </dl>
+    </div>
+
+    {# Работници #}
+    {% url 'workshop:order-workers' order.pk as workers_url %}
+
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+        <h2 class="h4 mb-0">Работници</h2>
+
+        {% if workers_url and perms.orders.change_order %}
+            <a class="small" href="{{ workers_url }}">Промени</a>
+        {% endif %}
+    </div>
+
+    <p class="mb-5">
+        {% for worker in order.workers.all %}
+            {{ worker.get_full_name|default:worker.username }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            <span class="text-secondary">Няма назначени работници.</span>
+        {% endfor %}
+    </p>
+
+    {# Материали с етап, детайли и история #}
+    <h2 class="h4 mb-1">Материали</h2>
+
+    <p class="small text-secondary mb-3">
+        Всички размери са в милиметри (мм).
+    </p>
+
+    {% regroup details by material_id as detail_groups %}
+
+    {% for order_material in order_materials %}
+        {% url 'workshop:material-stage' order_material.pk as stage_url %}
+
+        <section class="mb-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+                <h3 class="h6 mb-0">
+                    {% for group in detail_groups %}
+                        {% if group.grouper == order_material.material_id %}
+                            {% with material_info=group.list.0.material_info %}
+                                {{ material_info.decor_code }} {{ material_info.decor_name }}
+                                <span class="text-secondary fw-normal">
+                                    &middot; {{ material_info.thickness|floatformat:"-1" }} мм
+                                </span>
+                            {% endwith %}
+                        {% endif %}
+                    {% endfor %}
+                </h3>
+
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span>
+                        Етап: <strong>{{ order_material.stage.name }}</strong>
+                        <span class="small text-secondary">
+                            от {{ order_material.stage_changed_at|date:"d.m.Y H:i" }}
+                        </span>
+                    </span>
+
+                    {% if stage_url and perms.workshop.change_ordermaterial and not order_material.stage.is_delivered %}
+                        <a class="btn btn-sm btn-outline-accent" href="{{ stage_url }}">
+                            Смени етапа
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-drawing table-compact mb-0">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="num">№</th>
+                            <th rowspan="2" class="text-center">Фладер</th>
+                            <th rowspan="2">Наименование</th>
+                            <th rowspan="2" class="text-center">Дължина<br>L</th>
+                            <th rowspan="2" class="text-center">Ширина<br>W</th>
+                            <th rowspan="2" class="num">Бр.</th>
+                            <th colspan="4" class="text-center">Кантове</th>
+                            <th rowspan="2" class="text-center">Друго</th>
+                            <th rowspan="2">Обработка</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center">L горе</th>
+                            <th class="text-center">L долу</th>
+                            <th class="text-center">W ляво</th>
+                            <th class="text-center">W дясно</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for group in detail_groups %}
+                            {% if group.grouper == order_material.material_id %}
+                                {% for detail in group.list %}
+                                    <tr>
+                                        <td class="num">{{ forloop.counter }}</td>
+                                        <td class="text-center">
+                                            {% if detail.material_info.has_grain and detail.grain_direction != 'ANY' %}
+                                                {{ detail.grain_direction }}
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ detail.name }}</td>
+                                        <td class="text-center">{{ detail.length }}</td>
+                                        <td class="text-center">{{ detail.width }}</td>
+                                        <td class="text-center">{{ detail.quantity }}</td>
+                                        <td class="text-center">{{ detail.edge_l_top|edge }}</td>
+                                        <td class="text-center">{{ detail.edge_l_bottom|edge }}</td>
+                                        <td class="text-center">{{ detail.edge_w_left|edge }}</td>
+                                        <td class="text-center">{{ detail.edge_w_right|edge }}</td>
+                                        <td class="text-center">{{ detail.other }}</td>
+                                        <td class="cell-text">
+                                            {% if detail.processing %}
+                                                {{ detail.processing }}
+                                            {% else %}
+                                                {% for service in detail.services_info %}
+                                                    {{ service.name }}{% if not forloop.last %}, {% endif %}
+                                                {% endfor %}
+                                            {% endif %}
+
+                                            {% if detail.euro_joint_left != 'NO_JOINT' %}
+                                                <div>
+                                                    Евросглобка лява: {{ detail.get_euro_joint_left_display }}
+                                                </div>
+                                            {% endif %}
+
+                                            {% if detail.euro_joint_right != 'NO_JOINT' %}
+                                                <div>
+                                                    Евросглобка дясна: {{ detail.get_euro_joint_right_display }}
+                                                </div>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% with changes=order_material.status_changes.all %}
+                {% if changes %}
+                    <details class="mt-2">
+                        <summary class="small">
+                            История ({{ changes|length }})
+                        </summary>
+
+                        <ul class="list-unstyled small mt-2 mb-0">
+                            {% for change in changes %}
+                                <li class="mb-1">
+                                    <span class="text-secondary">
+                                        {{ change.created_at|date:"d.m.Y H:i" }}
+                                    </span>
+                                    &middot; Етап: <strong>{{ change.stage.name }}</strong>
+
+                                    {% if change.changed_by %}
+                                        &middot; {{ change.changed_by.get_full_name|default:change.changed_by.username }}
+                                    {% endif %}
+
+                                    {% if change.note %}
+                                        <div class="text-secondary">
+                                            {{ change.note|linebreaksbr }}
+                                        </div>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                {% endif %}
+            {% endwith %}
+        </section>
+    {% empty %}
+        <div class="card mb-5">
+            <div class="card-body py-5 text-center">
+                <p class="fs-5 mb-0">Поръчката няма материали за цеха.</p>
+            </div>
+        </div>
+    {% endfor %}
+
+    {# Файлове: Excel и чертежи #}
+    <h2 class="h4 mb-3">Файлове</h2>
+
+    {% url 'workshop:order-excel' order.pk as excel_url %}
+
+    <ul class="list-group mb-0">
+        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>
+                Excel за цеха
+                <span class="small text-secondary ms-2">{{ order.number }}.xlsx</span>
+            </span>
+
+            {% if order.excel_file and excel_url %}
+                <a class="btn btn-sm btn-accent" href="{{ excel_url }}">Изтегли</a>
+            {% elif order.workshop_email_sent_at %}
+                <span class="small text-secondary">Файлът вече не е наличен.</span>
+            {% else %}
+                <span class="small text-secondary">Файлът се подготвя. Обновете страницата след малко.</span>
+            {% endif %}
+        </li>
+
+        {% for drawing in order.drawings.all %}
+            {% url 'workshop:drawing-download' order_pk=order.pk pk=drawing.pk as drawing_url %}
+
+            <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="text-break">
+                    Чертеж
+                    <span class="small text-secondary ms-2">{{ drawing.file.name|cut:"orders/drawings/" }}</span>
+                </span>
+
+                {% if drawing_url %}
+                    <a
+                        class="btn btn-sm btn-outline-accent"
+                        href="{{ drawing_url }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Отвори
+                    </a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li class="list-group-item text-secondary">Няма качени чертежи.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

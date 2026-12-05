@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load order_extras %}
+{% load order_extras workshop_extras %}
 
 {% block title %}Поръчка {% if order.number %}{{ order.number }}{% else %}#{{ order.pk }}{% endif %} | Онлайн заявки{% endblock %}
 
@@ -37,7 +37,7 @@
             {% endif %}
 
             <dt>Статус</dt>
-            <dd>{{ order.get_status_display }}</dd>
+            <dd>{{ order|production_status }}</dd>
         </dl>
     </div>
 

@@ -387,13 +387,17 @@ class OrderDrawingCreateView(LoginRequiredMixin, DraftOrderMixin, CreateView):
 
 
 class OrderDrawingDownloadView(LoginRequiredMixin, View):
-    def get(self, request, order_pk, pk):
-        drawing = get_object_or_404(
+    def get_drawing(self):
+        return get_object_or_404(
             OrderDrawing,
-            pk=pk,
-            order_id=order_pk,
-            order__owner=request.user,
+            pk=self.kwargs['pk'],
+            order_id=self.kwargs['order_pk'],
+            order__owner=self.request.user,
         )
+
+    
+    def get(self, request, order_pk, pk):
+        drawing = self.get_drawing()
 
         return FileResponse(
             drawing.file.open('rb'),
@@ -425,13 +429,17 @@ class OrderDrawingDeleteView(LoginRequiredMixin, DraftDetailMixin, DeleteView):
 
 
 class OrderExcelDownloadView(LoginRequiredMixin, View):
-    def get(self, request, order_pk):
-        order = get_object_or_404(
+    def get_order(self):
+        return get_object_or_404(
             Order,
-            pk=order_pk,
-            owner=request.user,
+            pk=self.kwargs['order_pk'],
+            owner=self.request.user,
             status='SUBMITTED',
         )
+
+    
+    def get(self, request, order_pk):
+        order = self.get_order()
 
         if not order.excel_file:
             raise Http404('Няма генериран Excel файл.')

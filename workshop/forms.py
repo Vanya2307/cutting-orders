@@ -1,6 +1,9 @@
 from django import forms
+from django.forms.models import ModelForm
 
 from .models import ProductionStage
+
+from orders.models import Order
 
 
 class ProductionStageForm(forms.ModelForm):
@@ -55,3 +58,76 @@ class ProductionStageForm(forms.ModelForm):
                 self.fields[field_name].help_text = (
                     'Тази настройка не може да се променя.'
                 )
+
+
+
+
+class OrderMaterialStageForm(forms.Form):
+    stage = forms.ModelChoiceField(
+        queryset=ProductionStage.objects.all(),
+        label='Нов етап',
+        empty_label=None,
+        widget=forms.Select(
+            attrs={'class': 'form-select'},
+        ),
+    )
+
+    note = forms.CharField(
+        label='Вътрешна бележка',
+        required=False,
+        help_text='Бележката се вижда само от цеха.',
+        widget=forms.Textarea(
+            attrs={
+                'class': 'form-control',
+                'rows': 3,
+            },
+        ),
+    )
+
+    def __init__(self, *args, order_material, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.order_material = order_material
+        self.fields['stage'].initial = order_material.stage_id
+
+
+    def clean_stage(self):
+        stage = self.cleaned_data['stage']
+
+        if not self.order_material.stage.is_delivered and stage.pk == self.order_material.stage_id:
+            raise forms.ValidationError('Материалът вече е на този етап.')
+
+        return stage
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        if self.order_material.stage.is_delivered:
+            raise forms.ValidationError(
+                'Материалът е предаден на клиента и етапът му не може да се променя.'
+            )
+
+        return cleaned_data
+
+
+
+class OrderWorkersForm(forms.ModelForm):
+    class Meta:
+        model = Order
+        fields = ['workers']
+        labels = {
+            'workers': 'Работници',
+        }
+
+        widgets = {
+            'workers': forms.CheckboxSelectMultiple(
+                attrs={'class': 'form-check-input'}
+            ),
+        }
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['workers'].label_from_instance = (
+            lambda user: user.get_full_name() or user.username
+        )

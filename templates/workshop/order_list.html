@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load workshop_extras %}
+
+{% block title %}Поръчки за цеха | Онлайн заявки{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Поръчки за цеха</h1>
+
+    <p class="text-secondary mb-4">
+        Изпратените поръчки, най-новите първи. Филтърът показва поръчките, в които има материал на избрания етап.
+    </p>
+
+    <nav class="d-flex flex-wrap align-items-center gap-2 mb-4" aria-label="Филтър по етап">
+        <span class="text-secondary">Етап:</span>
+
+        <a
+            class="btn btn-sm {% if current_stage is None %}btn-accent{% else %}btn-outline-accent{% endif %}"
+            href="{% url 'workshop:order-list' %}"
+            {% if current_stage is None %}aria-current="page"{% endif %}
+        >
+            Всички
+        </a>
+
+        {% for stage in stages %}
+            <a
+                class="btn btn-sm {% if current_stage == stage.pk %}btn-accent{% else %}btn-outline-accent{% endif %}"
+                href="{% url 'workshop:order-list' %}?stage={{ stage.pk }}"
+                {% if current_stage == stage.pk %}aria-current="page"{% endif %}
+            >
+                {{ stage.name }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-drawing align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Поръчка</th>
+                        <th>Клиент</th>
+                        <th>Изпратена на</th>
+                        <th>Материали</th>
+                        <th>Статус</th>
+                        <th class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        {% url 'workshop:order-detail' order.pk as detail_url %}
+                        <tr>
+                            <td class="fw-semibold text-nowrap">{{ order.number }}</td>
+                            <td>
+                                {{ order.contact_name }}
+                                {% if order.contact_company %}
+                                    <div class="small text-secondary">{{ order.contact_company }}</div>
+                                {% endif %}
+                            </td>
+                            <td class="text-nowrap">{{ order.submitted_at|date:"d.m.Y H:i" }}</td>
+                            <td>
+                                Изработени {{ order.materials_done }} от {{ order.materials_total }}
+                                {% if order.ready_at %}
+                                    <div class="small text-secondary">
+                                        Изработена на {{ order.ready_at|date:"d.m.Y" }}
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td>{{ order|production_status }}</td>
+                            <td class="text-end text-nowrap">
+                                {% if detail_url %}
+                                    <a class="btn btn-sm btn-outline-accent" href="{{ detail_url }}">Отвори</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <nav class="mt-4" aria-label="Страници">
+                <ul class="pagination mb-0">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">&larr; Предишна</a>
+                        </li>
+                    {% endif %}
+
+                    <li class="page-item disabled">
+                        <span class="page-link">Страница {{ page_obj.number }} от {{ page_obj.paginator.num_pages }}</span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{% querystring page=page_obj.next_page_number %}">Следваща &rarr;</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="card">
+            <div class="card-body py-5 text-center">
+                {% if current_stage is None %}
+                    <p class="fs-5 mb-0">Все още няма изпратени поръчки.</p>
+                {% else %}
+                    <p class="fs-5 mb-0">
+                        Няма поръчки с материал на етап
+                        {% for stage in stages %}{% if stage.pk == current_stage %}„{{ stage.name }}“{% endif %}{% endfor %}.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

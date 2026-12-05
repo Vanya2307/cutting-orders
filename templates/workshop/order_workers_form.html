@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Работници | Поръчка {{ order.number }}{% endblock %}
+
+{% block content %}
+    <div class="mb-3">
+        <a class="small" href="{% url 'workshop:order-detail' order.pk %}">
+            &larr; Поръчка {{ order.number }}
+        </a>
+    </div>
+
+    <h1 class="page-title">Работници по поръчка {{ order.number }}</h1>
+
+    <p class="text-secondary mb-4">
+        Изберете кои работници от цеха работят по тази поръчка.
+    </p>
+
+    <form method="post" class="drawing-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <fieldset>
+            <legend class="form-label fs-6">{{ form.workers.label }}</legend>
+
+            {% for checkbox in form.workers %}
+                <div class="form-check mb-2">
+                    {{ checkbox.tag }}
+                    <label class="form-check-label" for="{{ checkbox.id_for_label }}">
+                        {{ checkbox.choice_label }}
+                    </label>
+                </div>
+            {% empty %}
+                <p class="text-secondary mb-0">Няма активни потребители в групата „Цех“.</p>
+            {% endfor %}
+
+            {% if form.workers.help_text %}
+                <div class="form-text">{{ form.workers.help_text }}</div>
+            {% endif %}
+
+            {% for error in form.workers.errors %}
+                <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </fieldset>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-accent">Запази</button>
+            <a class="btn btn-outline-secondary" href="{% url 'workshop:order-detail' order.pk %}">Откажи</a>
+        </div>
+    </form>
+{% endblock %}

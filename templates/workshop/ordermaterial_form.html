@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Смяна на етапа | Поръчка {{ order_material.order.number }}{% endblock %}
+
+{% block content %}
+    <div class="mb-3">
+        <a class="small" href="{% url 'workshop:order-detail' order_material.order.pk %}">
+            &larr; Поръчка {{ order_material.order.number }}
+        </a>
+    </div>
+
+    <h1 class="page-title">Смяна на етапа</h1>
+
+    <dl class="title-block mb-4">
+        <dt>Поръчка</dt>
+        <dd>{{ order_material.order.number }}</dd>
+
+        <dt>Материал</dt>
+        <dd>
+            {% if material_info %}
+                {{ material_info.decor_code }} {{ material_info.decor_name }}
+            {% else %}
+                {{ order_material.material.decor_code }} {{ order_material.material.decor_name }}
+            {% endif %}
+        </dd>
+
+        <dt>Етап сега</dt>
+        <dd>
+            {{ order_material.stage.name }}
+            <span class="small text-secondary">от {{ order_material.stage_changed_at|date:"d.m.Y H:i" }}</span>
+        </dd>
+    </dl>
+
+    <form method="post" class="drawing-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                {% include 'includes/form_field.html' with field=form.stage %}
+            </div>
+
+            <div class="col-12">
+                {% include 'includes/form_field.html' with field=form.note %}
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-accent">Запази</button>
+            <a class="btn btn-outline-secondary" href="{% url 'workshop:order-detail' order_material.order.pk %}">Откажи</a>
+        </div>
+    </form>
+{% endblock %}
