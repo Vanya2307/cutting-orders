@@ -66,5 +66,12 @@ class ProfileForm(BaseAccountForm):
 
     class Meta:
         model = get_user_model()
-        fields = ('first_name', 'last_name', 'email')
+        fields = ('username', 'first_name', 'last_name', 'email')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['username'].disabled = True
+        self.fields['username'].label = 'Потребителско име'
+        self.fields['username'].help_text = 'Потребителското име не може да се променя.'
 

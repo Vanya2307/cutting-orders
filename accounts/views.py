@@ -26,7 +26,7 @@ class RegistrationView(CreateView):
                 company=form.cleaned_data.get('company', ''),
             )
 
-            clients_group = Group.objects.get(name='Клиенти')
+            clients_group, _ = Group.objects.get_or_create(name='Клиенти')
             self.object.groups.add(clients_group)
 
         login(self.request, self.object)
