@@ -27,4 +27,5 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('notifications/', include('notifications.urls')),
     path('workshop/', include('workshop.urls')),
+    path('api/', include('api.urls')),
 ]

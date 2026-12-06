@@ -47,12 +47,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'catalog.apps.CatalogConfig',
     'orders.apps.OrdersConfig',
     'production.apps.ProductionConfig',
     'accounts.apps.AccountsConfig',
     'notifications.apps.NotificationsConfig',
     'workshop.apps.WorkshopConfig',
+    'api.apps.ApiConfig',
 ]
 
 MIDDLEWARE = [
@@ -216,4 +218,10 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'orders.tasks.delete_old_excel_files',
         'schedule': crontab(hour=3, minute=0),
     },
+}
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
 }
