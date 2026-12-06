@@ -2,6 +2,9 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework.generics import ListAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.filters import SearchFilter
+from rest_framework.response import Response
+from rest_framework.reverse import reverse
+from rest_framework.views import APIView
 
 from catalog.models import Material
 from orders.models import Order
@@ -24,5 +27,15 @@ class OrderListAPIView(ListAPIView):
         return Order.objects.filter(owner=self.request.user).order_by(
             '-created_at', '-pk',
         )
+
+
+class APIRootView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        return Response({
+            'materials': reverse('api:material-list', request=request),
+            'orders': reverse('api:order-list', request=request),
+        })
 
 

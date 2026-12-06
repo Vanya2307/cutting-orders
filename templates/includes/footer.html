@@ -6,9 +6,10 @@
                 <p class="mb-1">
                     <a href="tel:+359800000000">0800 000 000</a>
                 </p>
-                <p class="mb-0">
+                <p class="mb-1">
                     <a href="mailto:office@example.com">office@example.com</a>
                 </p>
+                <p class="small opacity-75 mb-0">Примерни данни за контакт</p>
             </div>
 
             <div class="col-md-4">
@@ -27,7 +28,8 @@
 
         <p class="footer-copy">
             &copy; {% now "Y" %} Онлайн заявки за рязане и кантиране
-            <span class="d-inline-block ms-2">Примерни данни за контакт</span>
+            <span class="mx-2">·</span>
+            <a href="{% url 'api:root' %}">API</a>
         </p>
     </div>
 </footer>
