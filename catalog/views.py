@@ -1,9 +1,10 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
 from .models import Material, Service
 from .forms import MaterialFilterForm, MaterialForm, ServiceForm
 from django.urls import reverse_lazy, reverse
 
+from django.db.models import Count
 from django.db.models.deletion import ProtectedError
 
 class MaterialListView(ListView):
@@ -109,3 +110,26 @@ class ServiceDeleteView(PermissionRequiredMixin, DeleteView):
             return self.form_invalid(form)
 
         return super().form_valid(form)
+
+
+
+class DecorTypesView(TemplateView):
+    template_name = 'catalog/decor_types.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        counts = dict(
+            Material.objects
+            .order_by()
+            .values_list('material_type')
+            .annotate(total=Count('pk'))
+        )
+
+        context['material_types'] = [
+            {'code': code, 'label': label, 'total': counts[code]}
+            for code, label in Material.TYPE_CHOICES
+            if code in counts
+        ]
+
+        return context

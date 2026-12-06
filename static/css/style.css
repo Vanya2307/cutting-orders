@@ -840,3 +840,8 @@ body > main.home-main {
     background-color: #965326;
     color: #fff;
 }
+
+
+.decor-type-card {
+    border-top: 3px solid #9a5427;
+}

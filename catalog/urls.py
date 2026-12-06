@@ -11,6 +11,7 @@ from .views import (
     ServiceCreateView,
     ServiceUpdateView,
     ServiceDeleteView,
+    DecorTypesView,
 ) 
 
 app_name = "catalog"
@@ -31,4 +32,5 @@ urlpatterns = [
         path("<int:pk>/edit/", ServiceUpdateView.as_view(), name="service-update"),
         path("<int:pk>/delete/", ServiceDeleteView.as_view(), name="service-delete"),
     ])),
+    path('decors/', DecorTypesView.as_view(), name='decor-types'),
 ]

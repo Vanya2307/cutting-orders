@@ -8,13 +8,18 @@ from orders.models import Order
 User = get_user_model()
 
 class APITests(APITestCase):
-    def test_materials_are_public_and_searchable_by_code(self):
-        for code, name in [('0564 PE', 'Бадем'), ('0190 PE', 'Черно')]:
+    def test_materials_are_public_searchable_and_filterable(self):
+        for code, name, has_grain in [
+            ('0564 PE', 'Бадем', False), 
+            ('0190 PE', 'Черно', False), 
+            ('5527 SN', 'Каменен Дъб', True),
+        ]:
             Material.objects.create(
                 material_type='LPDCH',
                 manufacturer='KRONOSPAN',
                 decor_code=code,
                 decor_name=name,
+                has_grain=has_grain,
                 thickness=18,
                 board_length=2800,
                 board_width=2070,
@@ -24,13 +29,18 @@ class APITests(APITestCase):
         response = self.client.get(url)
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.data['count'], 2)
+        self.assertEqual(response.data['count'], 3)
 
         response = self.client.get(url, {'search': '0564'})
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['count'], 1)
         self.assertEqual(response.data['results'][0]['decor_code'], '0564 PE')
+
+        response = self.client.get(url, {'has_grain': 'true'})
+
+        self.assertEqual(response.data['count'], 1)
+        self.assertEqual(response.data['results'][0]['decor_code'], '5527 SN')
 
 
     def test_orders_require_login_and_show_only_own_orders(self):

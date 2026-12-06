@@ -13,9 +13,28 @@ from .serializers import MaterialSerializer, OrderSerializer
 class MaterialListAPIView(ListAPIView):
     serializer_class = MaterialSerializer
     permission_classes = [AllowAny]
-    queryset = Material.objects.order_by('material_type', 'decor_code', 'pk')
     filter_backends = [SearchFilter]
     search_fields = ['decor_code', 'decor_name']
+
+    def get_queryset(self):
+        queryset = Material.objects.order_by('material_type', 'decor_code', 'pk')
+        
+        params = self.request.query_params
+
+        material_type = params.get('material_type')
+        manufacturer = params.get('manufacturer')
+        has_grain = params.get('has_grain')
+
+        if material_type:
+            queryset = queryset.filter(material_type=material_type)
+
+        if manufacturer:
+            queryset = queryset.filter(manufacturer=manufacturer)
+
+        if has_grain in ('true', 'false'):
+            queryset = queryset.filter(has_grain=(has_grain == 'true'))
+
+        return queryset
 
 
 class OrderListAPIView(ListAPIView):
