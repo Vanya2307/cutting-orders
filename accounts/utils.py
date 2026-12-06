@@ -3,8 +3,7 @@ from django.core.exceptions import ValidationError
 
 
 
-def normalize_phone(value):
-        
+def normalize_phone(value):  
     phone = re.sub(r'[\s()-]', '', value or '')
 
     if phone.startswith('+359'):
