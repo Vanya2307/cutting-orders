@@ -1,6 +1,7 @@
 from django.urls import include, path
 
 from .views import (
+    DecorListView,
     MaterialListView, 
     MaterialDetailView, 
     MaterialCreateView, 
@@ -33,4 +34,5 @@ urlpatterns = [
         path("<int:pk>/delete/", ServiceDeleteView.as_view(), name="service-delete"),
     ])),
     path('decors/', DecorTypesView.as_view(), name='decor-types'),
+    path('decors/<str:material_type>/', DecorListView.as_view(), name='decor-list'),
 ]

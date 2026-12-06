@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.http import Http404
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
 from .models import Material, Service
 from .forms import MaterialFilterForm, MaterialForm, ServiceForm
@@ -130,6 +131,36 @@ class DecorTypesView(TemplateView):
             {'code': code, 'label': label, 'total': counts[code]}
             for code, label in Material.TYPE_CHOICES
             if code in counts
+        ]
+
+        return context
+
+
+class DecorListView(TemplateView):
+    template_name = 'catalog/decor_list.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        material_type = self.kwargs['material_type']
+        type_labels = dict(Material.TYPE_CHOICES)
+
+        if material_type not in type_labels:
+            raise Http404('Невалиден вид на материал.')
+
+        manufacturer_codes = set(
+            Material.objects
+            .filter(material_type=material_type)
+            .order_by()
+            .values_list('manufacturer', flat=True)
+        )
+
+        context['material_type'] = material_type
+        context['material_type_label'] = type_labels[material_type]
+        context['manufacturers'] = [
+            (code, label)
+            for code, label in Material.MANUFACTURER_CHOICES
+            if code in manufacturer_codes
         ]
 
         return context

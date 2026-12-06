@@ -841,7 +841,76 @@ body > main.home-main {
     color: #fff;
 }
 
-
 .decor-type-card {
     border-top: 3px solid #9a5427;
+}
+
+.decor-filter-label {
+    min-width: 6.5rem;
+}
+
+.decor-list {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.decor-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.5rem;
+    padding: 0.8rem 1.25rem;
+    background: #edf0eb;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.decor-row:hover {
+    border-color: #9a5427;
+}
+
+.decor-cell {
+    padding: 0 1.25rem;
+}
+
+.decor-cell + .decor-cell {
+    border-left: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.decor-cell-name {
+    flex: 0 0 13rem;
+    padding-left: 0;
+}
+
+.decor-cell-info {
+    flex: 1 1 14rem;
+}
+
+.decor-cell-grain {
+    flex: 0 0 12.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    white-space: nowrap;
+}
+
+.decor-code {
+    font-size: 1.05rem;
+}
+
+.grain-icon {
+    width: 44px;
+    height: 28px;
+    flex: none;
+}
+
+.decor-row:not(.has-grain) .grain-lines {
+    display: none;
+}
+
+#decor-catalog .form-control:focus {
+    border-color: #9a5427;
+    box-shadow: 0 0 0 0.2rem rgba(154, 84, 39, 0.25);
 }

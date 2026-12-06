@@ -1,3 +1,4 @@
+from django.urls import reverse
 from rest_framework import serializers
 
 from catalog.models import Material
@@ -14,6 +15,8 @@ class MaterialSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    detail_url = serializers.SerializerMethodField()
+
     class Meta:
         model = Material
         fields = [
@@ -26,8 +29,12 @@ class MaterialSerializer(serializers.ModelSerializer):
             'board_length',
             'board_width',
             'has_grain',
+            'detail_url',
         ]
         read_only_fields = fields
+
+    def get_detail_url(self, material):
+        return reverse('catalog:material-detail', args=[material.pk])
 
 
 class OrderSerializer(serializers.ModelSerializer):

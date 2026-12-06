@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ material_type_label }} | Материали | Онлайн заявки{% endblock %}
+
+{% block content %}
+    <p class="small mb-3">
+        <a href="{% url 'catalog:decor-types' %}">&larr; Всички видове материали</a>
+    </p>
+
+    <h1 class="page-title">{{ material_type_label }}</h1>
+
+    <div id="decor-catalog"
+         data-api-url="{% url 'api:material-list' %}"
+         data-material-type="{{ material_type }}">
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <span class="decor-filter-label text-secondary">Производител</span>
+                    <button type="button" class="btn btn-sm btn-accent" data-filter="manufacturer" data-value="">Всички</button>
+                    {% for code, label in manufacturers %}
+                        <button type="button" class="btn btn-sm btn-outline-accent" data-filter="manufacturer" data-value="{{ code }}">{{ label }}</button>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <span class="decor-filter-label text-secondary">Фладер</span>
+                    <button type="button" class="btn btn-sm btn-accent" data-filter="has_grain" data-value="">Всички</button>
+                    <button type="button" class="btn btn-sm btn-outline-accent" data-filter="has_grain" data-value="true">С фладер</button>
+                    <button type="button" class="btn btn-sm btn-outline-accent" data-filter="has_grain" data-value="false">Без фладер</button>
+                </div>
+
+                <form id="decor-search-form" class="d-flex gap-2" role="search">
+                    <input id="decor-search" class="form-control" type="search"
+                           placeholder="Например: 0564 или Бадем"
+                           aria-label="Търсене по код или име на декора">
+                    <button class="btn btn-accent" type="submit">Търси</button>
+                </form>
+            </div>
+        </div>
+
+        <p id="decor-count" class="text-secondary small mb-2"></p>
+
+        <div id="decor-list" class="decor-list"></div>
+
+        <div id="decor-empty" class="card" hidden>
+            <p class="card-body text-secondary text-center mb-0">Няма намерени материали.</p>
+        </div>
+
+        <nav id="decor-pagination" class="mt-4" aria-label="Страници" hidden>
+            <ul class="pagination mb-0">
+                <li class="page-item" id="decor-prev-item">
+                    <button type="button" class="page-link" id="decor-prev">&larr; Предишна</button>
+                </li>
+                <li class="page-item disabled">
+                    <span class="page-link" id="decor-page"></span>
+                </li>
+                <li class="page-item" id="decor-next-item">
+                    <button type="button" class="page-link" id="decor-next">Следваща &rarr;</button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <template id="decor-row-template">
+        <a class="decor-row" href="">
+            <div class="decor-cell decor-cell-name">
+                <div class="fw-semibold decor-code"></div>
+                <div class="text-secondary small decor-name"></div>
+            </div>
+            <div class="decor-cell decor-cell-info">
+                <div class="decor-manufacturer"></div>
+                <div class="text-secondary small decor-size"></div>
+            </div>
+            <div class="decor-cell decor-cell-grain">
+                <svg class="grain-icon" viewBox="0 0 44 28" aria-hidden="true">
+                    <rect x="0.75" y="0.75" width="42.5" height="26.5" fill="none" stroke="#2b3035" stroke-width="1.2"/>
+                    <g class="grain-lines" fill="none" stroke="#2b3035" stroke-width="0.8">
+                        <path d="M2 6 C12 4.5 26 7.5 42 5.5"/>
+                        <path d="M2 10.5 C14 12 22 10 26 11.5 C30 12.5 34 9.5 42 10.5"/>
+                        <ellipse cx="30" cy="14.5" rx="3" ry="1.6"/>
+                        <path d="M2 15 C12 14 20 16.5 26 14.5"/>
+                        <path d="M34 14.5 C37 15.5 40 14 42 14.5"/>
+                        <path d="M2 19.5 C14 18 22 20.5 26 18 C30 17 35 19.5 42 18.5"/>
+                        <path d="M2 23.5 C14 22.5 30 24.5 42 23"/>
+                    </g>
+                </svg>
+                <span class="decor-grain-text"></span>
+            </div>
+        </a>
+    </template>
+
+    <script src="{% static 'js/decor_list.js' %}" defer></script>
+{% endblock %}
