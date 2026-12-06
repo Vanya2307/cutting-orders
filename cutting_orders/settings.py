@@ -16,15 +16,20 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from celery.schedules import crontab
-
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
 
-SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() == 'true'
 
-DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() == 'true'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', '').strip()
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = 'django-insecure-local-only'
+    else:
+        raise ImproperlyConfigured('DJANGO_SECRET_KEY is missing.')
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -194,17 +199,15 @@ if HTTPS_ENABLED:
 
 # Celery
 
-CELERY_BROKER_URL = os.getenv(
-    'CELERY_BROKER_URL',
-    'redis://127.0.0.1:6379/0',
-)
+CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL', '').strip()
+CELERY_TASK_ALWAYS_EAGER = not CELERY_BROKER_URL
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_IGNORE_RESULT = True
 
 SITE_URL = os.getenv('DJANGO_SITE_URL', 'http://127.0.0.1:8000').rstrip('/')
 
-ORDERS_EMAIL = os.getenv('DJANGO_ORDERS_EMAIL', '').strip()
-CONTACT_EMAIL = os.getenv('DJANGO_CONTACT_EMAIL', '').strip()
+ORDERS_EMAIL = os.getenv('DJANGO_ORDERS_EMAIL', '').strip() or ('orders@example.com' if DEBUG else '')
+CONTACT_EMAIL = os.getenv('DJANGO_CONTACT_EMAIL', '').strip() or ('office@example.com' if DEBUG else '')
 
 EXCEL_RETENTION_DAYS = 90
 
