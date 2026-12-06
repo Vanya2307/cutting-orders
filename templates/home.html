@@ -52,13 +52,23 @@
                     <h1 class="home-title">Онлайн заявки<br>за рязане и кантиране</h1>
 
                     <p class="home-lead">
-                        Изберете материал, въведете размерите и изпратете заявката към цеха.
+                        {% if perms.orders.view_order %}
+                            Следете поръчките на клиентите и етапите на производството.
+                        {% else %}
+                            Изберете материал, въведете размерите и изпратете заявката към цеха.
+                        {% endif %}
                     </p>
 
                     <div class="d-flex flex-wrap gap-2">
-                        <a class="btn btn-accent btn-lg" href="{% url 'orders:order-create' %}">
-                            Нова поръчка
-                        </a>
+                        {% if perms.orders.view_order %}
+                            <a class="btn btn-accent btn-lg" href="{% url 'workshop:order-list' %}">
+                                Поръчки за цеха
+                            </a>
+                        {% else %}
+                            <a class="btn btn-accent btn-lg" href="{% url 'orders:order-create' %}">
+                                Нова поръчка
+                            </a>
+                        {% endif %}
                         <a class="btn btn-outline-light btn-lg" href="{% url 'catalog:material-list' %}">
                             Материали
                         </a>
@@ -66,7 +76,27 @@
                 </div>
 
                 <div class="col-lg-6">
-                    {% if user.is_authenticated %}
+                    {% if perms.orders.view_order %}
+                        <div class="home-card">
+                            <div class="home-card-tab">Цех</div>
+
+                            <p class="home-greeting">
+                                Здравейте, {{ user.first_name|default:user.username }}!
+                            </p>
+
+                            <a class="btn btn-outline-light w-100 mt-3" href="{% url 'workshop:order-list' %}">
+                                Към поръчките за цеха
+                            </a>
+
+                            <a class="btn btn-outline-light w-100 mt-2" href="{% url 'workshop:stage-list' %}">
+                                Етапите на производството
+                            </a>
+
+                            <p class="home-card-foot">
+                                <a href="{% url 'accounts:profile' %}">Профил</a>
+                            </p>
+                        </div>
+                    {% elif user.is_authenticated %}
                         <div class="home-card">
                             <div class="home-card-tab">Моите поръчки</div>
 

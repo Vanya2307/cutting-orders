@@ -9,7 +9,7 @@ from django.contrib.auth.views import (
 
 from django.urls import path, reverse_lazy
 
-from .views import RegistrationView, UserLoginView, UserProfileView
+from .views import RegistrationView, UserLoginView, UserProfileView, AccountDeleteView
 
 app_name = 'accounts'
 
@@ -18,6 +18,7 @@ urlpatterns = [
     path('login/', UserLoginView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('profile/', UserProfileView.as_view(), name='profile'),
+    path('profile/delete/', AccountDeleteView.as_view(), name='delete'),
     path(
         'password-change/',
         PasswordChangeView.as_view(

@@ -1,12 +1,17 @@
-from django.contrib.auth import login
+from django.contrib import messages
+from django.contrib.auth import login, logout
 from django.contrib.auth.models import Group
 from django.db import transaction
+from django.db.models.deletion import ProtectedError
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, UpdateView
 from django.contrib.auth.views import LoginView
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+
+from django.shortcuts import redirect
+from django.views.generic import DeleteView
 
 from .forms import ProfileForm, RegistrationForm
 from .models import Profile
@@ -74,3 +79,28 @@ class UserProfileView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
 
 
         return response
+
+
+
+class AccountDeleteView(LoginRequiredMixin, DeleteView):
+    template_name = 'accounts/account_confirm_delete.html'
+
+    def get_object(self, queryset=None):
+        return self.request.user
+
+    def form_valid(self, form):
+        try:
+            self.object.delete()
+
+        except ProtectedError:
+            messages.error(
+                self.request,
+                'Акаунтът има поръчки и не може да бъде изтрит. '
+                'Моля, свържете се с нас.',
+            )
+
+            return redirect('accounts:profile')
+
+        logout(self.request)
+        messages.success(self.request, 'Акаунтът е изтрит.')
+        return redirect('home')

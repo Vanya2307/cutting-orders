@@ -5,20 +5,18 @@
 {% block content %}
     <h1 class="page-title">Профил</h1>
 
-    <dl class="profile-facts">
-        <div>
-            <dt>Потребителско име</dt>
-            <dd>{{ user.username }}</dd>
-        </div>
-        <div>
-            <dt>Поръчки</dt>
-            <dd><a href="{% url 'orders:order-list' %}">{{ user.orders.count }}</a></dd>
-        </div>
-    </dl>
+    {% if not perms.orders.view_order %}
+        <dl class="profile-facts">
+            <div>
+                <dt>Поръчки</dt>
+                <dd><a href="{% url 'orders:order-list' %}">{{ user.orders.count }}</a></dd>
+            </div>
+        </dl>
 
-    <p class="text-secondary mb-4">
-        Данните се използват за попълване на всяка нова поръчка. Промяната им не засяга вече създадените поръчки.
-    </p>
+        <p class="text-secondary mb-4">
+            Данните се използват за попълване на всяка нова поръчка. Промяната им не засяга вече създадените поръчки.
+        </p>
+    {% endif %}
 
     <form method="post" class="drawing-form" novalidate>
         {% csrf_token %}
@@ -32,6 +30,11 @@
         {% endif %}
 
         <div class="row g-4">
+            <div class="col-md-6">
+                {% include 'includes/form_field.html' with field=form.username %}
+            </div>
+            <div class="col-md-6"></div>
+
             <div class="col-md-6">
                 {% include 'includes/form_field.html' with field=form.first_name %}
             </div>
@@ -54,6 +57,7 @@
         <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
             <button type="submit" class="btn btn-accent">Запази</button>
             <a class="btn btn-outline-secondary" href="{% url 'accounts:password-change' %}">Смяна на паролата</a>
+            <a class="btn btn-outline-danger ms-md-auto" href="{% url 'accounts:delete' %}">Изтрий акаунта</a>
         </div>
     </form>
 {% endblock %}
