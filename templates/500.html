@@ -7,6 +7,8 @@
 
     <title>Грешка в сървъра | Онлайн заявки</title>
 
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
         rel="stylesheet"
@@ -35,5 +37,42 @@
             </div>
         </section>
     </main>
+
+    {# Копие на footer.html с обикновени адреси, без {% url %} #}
+    <footer id="contacts" class="site-footer">
+        <div class="container">
+            <div class="row gx-4 gy-3 py-3">
+                <div class="col-md-4">
+                    <h2 class="footer-title">Контакти</h2>
+                    <p class="mb-1">
+                        <a href="tel:+359800000000">0800 000 000</a>
+                    </p>
+                    <p class="mb-1">
+                        <a href="mailto:office@example.com">office@example.com</a>
+                    </p>
+                    <p class="small opacity-75 mb-0">Примерни данни за контакт</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h2 class="footer-title">Адрес</h2>
+                    <p class="mb-0">
+                        гр. Бургас, ул. Примерна 1
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h2 class="footer-title">Работно време</h2>
+                    <p class="mb-1">Понеделник - петък: 8:00 - 17:00</p>
+                    <p class="mb-0">Събота и неделя: почивни дни</p>
+                </div>
+            </div>
+
+            <p class="footer-copy">
+                &copy; {% now "Y" %} Онлайн заявки за рязане и кантиране
+                <span class="mx-2">·</span>
+                <a href="/api/">API</a>
+            </p>
+        </div>
+    </footer>
 </body>
 </html>
